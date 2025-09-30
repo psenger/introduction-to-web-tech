@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nyan Cat's Amazing Page!</title>
+    <style>
+        /* CSS styles the page - we'll learn more about this in Session 2! */
+        body {
+            /* Nyan Cat blue background color */
+            background-color: #0033CC;
+            color: white;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Small stars layer */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 9px;
+            height: 9px;
+            background: white;
+            border-radius: 50%;
+            box-shadow:
+                -400px -300px white, -200px -250px white, 100px -280px white,
+                300px -200px white, 500px -320px white, -500px -150px white,
+                -300px -100px white, -100px -180px white, 200px -120px white,
+                400px -160px white, 600px -220px white, -450px 50px white,
+                -250px 100px white, 50px 80px white, 250px 120px white,
+                450px 60px white, -600px 200px white, -350px 250px white,
+                -150px 220px white, 150px 280px white, 350px 240px white,
+                550px 200px white, -520px 350px white, -280px 400px white,
+                -80px 380px white, 180px 420px white, 380px 360px white,
+                -400px 100px white, -200px 150px white, 100px 180px white,
+                300px 140px white, 500px 120px white, -350px -50px white,
+                -150px -80px white, 150px -120px white, 350px -60px white,
+                -500px 450px white, -300px 500px white, -100px 480px white,
+                200px 520px white, 400px 460px white, 600px 500px white,
+                -320px -200px white, 120px -340px white, 420px -180px white,
+                -550px -80px white, -180px -140px white, 280px -60px white,
+                -470px 180px white, -120px 320px white, 320px 300px white,
+                480px 180px white, -380px 480px white, 80px 540px white,
+                -220px 380px white, 220px 160px white, 520px 340px white;
+            animation: twinkle1 2s ease-in-out infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Medium stars layer */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 15px;
+            height: 15px;
+            background: white;
+            border-radius: 50%;
+            box-shadow:
+                -350px -220px white, 150px -300px white, 450px -240px white,
+                -480px 80px white, -80px 200px white, 380px 120px white,
+                -560px 320px white, -180px 460px white, 280px 400px white,
+                520px 280px white, -420px -100px white, 180px -160px white,
+                420px -80px white, -520px 420px white, -240px 120px white;
+            animation: twinkle2 2.5s ease-in-out infinite 0.5s;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Twinkling animations with different timing */
+        @keyframes twinkle1 {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        @keyframes twinkle2 {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 0.2; }
+        }
+
+        /* Make sure content appears above stars */
+        body > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Make the Nyan Cat image bigger and centered */
+        img {
+            width: 300px;
+            margin: 20px;
+            animation: seesaw 0.5s ease-in-out infinite alternate;
+            transform-origin: center;
+        }
+
+        /* See-saw animation */
+        @keyframes seesaw {
+            0% { transform: rotate(-2deg); }
+            100% { transform: rotate(2deg); }
+        }
+
+        /* Container for Nyan Cat with animated rainbow trail */
+        .nyan-container {
+            position: relative;
+            display: inline-block;
+            margin: 30px;
+        }
+
+        /* Rainbow trail animation */
+        .rainbow {
+            position: absolute;
+            right: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 200px;
+            height: 60px;
+            z-index: -1;
+            /* Rainbow stripes - red, orange, yellow, green, blue, purple */
+            background: linear-gradient(to bottom,
+                #FF0000 0%, #FF0000 16.66%,
+                #FF7F00 16.66%, #FF7F00 33.33%,
+                #FFFF00 33.33%, #FFFF00 50%,
+                #00FF00 50%, #00FF00 66.66%,
+                #0099FF 66.66%, #0099FF 83.33%,
+                #9933FF 83.33%, #9933FF 100%
+            );
+            /* Animate the rainbow moving */
+            animation: rainbowMove 2s linear infinite;
+        }
+
+        /* Animation that makes the rainbow look like it's flowing */
+        @keyframes rainbowMove {
+            0% { width: 200px; opacity: 1; }
+            100% { width: 400px; opacity: 0.3; }
+        }
+    </style>
+</head>
+<body>
+    <!-- This is a comment - computers ignore these, but they help you understand the code! -->
+
+    <!-- H1 is the BIGGEST heading - like a giant billboard! -->
+    <h1>🌈 Welcome to Nyan Cat's Rainbow World! 🌈</h1>
+
+    <!-- Paragraphs contain regular text, like in a book -->
+    <p>G'day! I'm Nyan Cat, and I fly through space leaving a rainbow trail behind me!</p>
+
+    <p>Did you know? I'm part cat, part Pop-Tart, and 100% awesome! I've been zooming around the internet since 2011.</p>
+
+    <!-- We can make a smaller heading with H2 -->
+    <h2>Fun Facts About Me:</h2>
+
+    <!-- Here's how we display an image! The "src" tells the browser WHERE to find the picture -->
+    <!-- The nyan-container holds both the cat and the rainbow trail -->
+    <div class="nyan-container">
+        <!-- The rainbow trail animates behind Nyan Cat! -->
+        <div class="rainbow"></div>
+        <img src="nyan-cat-transparent.png" alt="Nyan Cat flying through space">
+    </div>
+
+    <p>I love rainbows, space, and making people smile! 😸</p>
+
+    <!-- Try adding your own paragraph here! Use the <p> tag like the examples above -->
+
+</body>
+</html>

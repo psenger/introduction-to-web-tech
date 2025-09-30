@@ -1,0 +1,14 @@
+{
+  "name": "introduction-to-web-tech",
+  "version": "1.0.0",
+  "description": "Web development learning course for students Years 5-9",
+  "scripts": {
+    "start": "http-server ./src -p 8080 -o"
+  },
+  "keywords": ["education", "web-development", "html", "css", "javascript"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "http-server": "^14.1.1"
+  }
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shiba Inu Fan Page!</title>
+
+    <style>
+        body {
+            background: linear-gradient(to bottom right, #FFE5B4, #FFA500, #FF6347);
+            background-attachment: fixed;
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Container to center everything */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        h1 {
+            color: #8B4513;
+            font-size: 48px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #654321;
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+
+        /* The spinning Shiba! */
+        .spinning-doge {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid #8B4513;
+            margin: 20px auto;
+            /* This makes it spin! */
+            animation: spin 4s linear infinite;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Define the spin animation */
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Cards container using Flexbox! */
+        .cards-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        /* Individual card styling */
+        .card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px;
+            width: 250px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            /* Smooth transition when hovering */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Hover effect - card grows and gets bigger shadow! */
+        .card:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+        }
+
+        .card h3 {
+            color: #FF6347;
+            margin-top: 0;
+        }
+
+        .card p {
+            color: #333;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .emoji {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐕 Much Wow! Shiba Inu Page! 🐕</h1>
+        <p class="subtitle">Such amaze! Very doge!</p>
+
+        <!-- Spinning Shiba placeholder -->
+        <div class="spinning-doge" style="background-color: #D2691E; display: flex; align-items: center; justify-content: center; font-size: 80px;">
+            🐕
+        </div>
+
+        <!-- Cards with fun facts -->
+        <div class="cards-container">
+            <div class="card">
+                <div class="emoji">🇯🇵</div>
+                <h3>From Japan!</h3>
+                <p>Shiba Inus come from Japan and are one of the oldest dog breeds. They're as Aussie as... wait, they're Japanese!</p>
+            </div>
+
+            <div class="card">
+                <div class="emoji">🌟</div>
+                <h3>Internet Famous</h3>
+                <p>The Doge meme made Shiba Inus super famous online. Much meme. Very viral. Wow!</p>
+            </div>
+
+            <div class="card">
+                <div class="emoji">🎾</div>
+                <h3>Energetic</h3>
+                <p>These doggos are full of energy and love to play! Perfect for a game of fetch at the park.</p>
+            </div>
+        </div>
+
+        <!-- Challenge section -->
+        <div style="margin-top: 50px; padding: 20px; background-color: rgba(255, 255, 255, 0.7); border-radius: 15px;">
+            <h2>🎨 Your Challenge!</h2>
+            <p style="color: #333;">Try hovering over the cards above - see how they grow? Now try changing the colors or animation speed in the CSS!</p>
+        </div>
+    </div>
+</body>
+</html>

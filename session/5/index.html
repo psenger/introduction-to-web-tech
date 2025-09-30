@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rainbow Pet Collector!</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg,
+                #667eea 0%,
+                #764ba2 25%,
+                #f093fb 50%,
+                #4facfe 75%,
+                #00f2fe 100%
+            );
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+            animation: gradientShift 10s ease infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 56px;
+            text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5);
+            margin-bottom: 10px;
+            animation: bounce 2s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 20px 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-label {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .game-area {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .pet-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .pet-button {
+            width: 150px;
+            height: 150px;
+            border: 4px solid white;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            background: white;
+        }
+
+        .pet-button:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        .pet-button:active {
+            transform: scale(0.95);
+        }
+
+        .achievements {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .achievements h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .achievement-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .achievement {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .achievement.unlocked {
+            background-color: rgba(255, 215, 0, 0.3);
+            border: 2px solid gold;
+        }
+
+        .achievement-icon {
+            font-size: 36px;
+        }
+
+        .achievement-text {
+            flex: 1;
+        }
+
+        .achievement-title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .achievement-desc {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        #message {
+            font-size: 24px;
+            margin: 20px 0;
+            min-height: 30px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌈 Rainbow Pet Collector! 🌈</h1>
+            <p style="font-size: 20px;">Collect adorable pets and unlock achievements!</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-label">Total Score</div>
+                <div class="stat-value" id="scoreDisplay">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Pets Collected</div>
+                <div class="stat-value" id="petCount">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Achievements</div>
+                <div class="stat-value" id="achievementCount">0/6</div>
+            </div>
+        </div>
+
+        <div class="game-area">
+            <h2>Click a Pet to Collect It!</h2>
+            <div id="message">Choose your favourite pet!</div>
+
+            <div class="pet-buttons">
+                <img class="pet-button"
+                     src="https://media.giphy.com/media/sIIhZliB2McAo/giphy.gif"
+                     alt="Nyan Cat"
+                     onclick="collectPet('Nyan Cat', 10)"
+                     title="Nyan Cat - 10 points">
+
+                <img class="pet-button"
+                     src="https://media.giphy.com/media/Ogak8XuKHLs6PYcqlp/giphy.gif"
+                     alt="Shiba Inu"
+                     onclick="collectPet('Shiba Inu', 15)"
+                     title="Shiba Inu - 15 points">
+
+                <img class="pet-button"
+                     src="https://media.giphy.com/media/3o6Zt3AC93PIPAdQ9a/giphy.gif"
+                     alt="Corgi"
+                     onclick="collectPet('Corgi', 20)"
+                     title="Corgi - 20 points">
+
+                <img class="pet-button"
+                     src="https://media.giphy.com/media/ICOgUNjpvO0PC/giphy.gif"
+                     alt="Unicorn"
+                     onclick="collectPet('Unicorn', 50)"
+                     title="Unicorn - 50 points (RARE!)">
+            </div>
+        </div>
+
+        <div class="achievements">
+            <h2>🏆 Achievements 🏆</h2>
+            <div class="achievement-list">
+                <div class="achievement" id="ach1">
+                    <div class="achievement-icon">🌟</div>
+                    <div class="achievement-text">
+                        <div class="achievement-title">First Steps</div>
+                        <div class="achievement-desc">Collect your first pet</div>
+                    </div>
+                </div>
+                <div class="achievement" id="ach2">
+                    <div class="achievement-icon">🔥</div>
+                    <div class="achievement-text">
+                        <div class="achievement-title">Getting Started</div>
+                        <div class="achievement-desc">Reach 100 points</div>
+                    </div>
+                </div>
+                <div class="achievement" id="ach3">
+                    <div class="achievement-icon">⭐</div>
+                    <div class="achievement-text">
+                        <div class="achievement-title">Pet Enthusiast</div>
+                        <div class="achievement-desc">Collect 20 pets</div>
+                    </div>
+                </div>
+                <div class="achievement" id="ach4">
+                    <div class="achievement-icon">💎</div>
+                    <div class="achievement-text">
+                        <div class="achievement-title">High Roller</div>
+                        <div class="achievement-desc">Reach 500 points</div>
+                    </div>
+                </div>
+                <div class="achievement" id="ach5">
+                    <div class="achievement-icon">🦄</div>
+                    <div class="achievement-text">
+                        <div class="achievement-title">Unicorn Hunter</div>
+                        <div class="achievement-desc">Collect a Unicorn</div>
+                    </div>
+                </div>
+                <div class="achievement" id="ach6">
+                    <div class="achievement-icon">👑</div>
+                    <div class="achievement-text">
+                        <div class="achievement-title">Ultimate Collector</div>
+                        <div class="achievement-desc">Reach 1000 points</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game variables
+        let score = 0;
+        let totalPets = 0;
+        let unlockedAchievements = 0;
+
+        // Array to track which achievements are unlocked
+        let achievements = {
+            firstPet: false,
+            score100: false,
+            pets20: false,
+            score500: false,
+            unicorn: false,
+            score1000: false
+        };
+
+        // Function to collect a pet
+        function collectPet(petName, points) {
+            // Add points
+            score += points;
+            totalPets += 1;
+
+            // Update displays
+            document.getElementById("scoreDisplay").innerHTML = score;
+            document.getElementById("petCount").innerHTML = totalPets;
+
+            // Show message
+            let messages = [
+                `Bonza! You collected ${petName}! +${points} points! 🎉`,
+                `Ripper! ${petName} joins your collection! +${points} points! ⭐`,
+                `Fair dinkum! ${petName} is yours! +${points} points! 🌟`,
+                `Beauty! ${petName} collected! +${points} points! ✨`
+            ];
+
+            // Pick a random message
+            let randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            document.getElementById("message").innerHTML = randomMessage;
+
+            // Check for achievements
+            checkAchievements(petName);
+        }
+
+        // Function to check and unlock achievements
+        function checkAchievements(petName) {
+            // First pet
+            if (!achievements.firstPet && totalPets >= 1) {
+                unlockAchievement('ach1', 'firstPet', 'First Steps');
+            }
+
+            // Score achievements
+            if (!achievements.score100 && score >= 100) {
+                unlockAchievement('ach2', 'score100', 'Getting Started');
+            }
+
+            if (!achievements.score500 && score >= 500) {
+                unlockAchievement('ach4', 'score500', 'High Roller');
+            }
+
+            if (!achievements.score1000 && score >= 1000) {
+                unlockAchievement('ach6', 'score1000', 'Ultimate Collector');
+            }
+
+            // Pet count achievement
+            if (!achievements.pets20 && totalPets >= 20) {
+                unlockAchievement('ach3', 'pets20', 'Pet Enthusiast');
+            }
+
+            // Unicorn achievement
+            if (!achievements.unicorn && petName === 'Unicorn') {
+                unlockAchievement('ach5', 'unicorn', 'Unicorn Hunter');
+            }
+        }
+
+        // Function to unlock an achievement
+        function unlockAchievement(elementId, achievementKey, achievementName) {
+            achievements[achievementKey] = true;
+            unlockedAchievements++;
+
+            // Update achievement display
+            document.getElementById(elementId).classList.add('unlocked');
+            document.getElementById("achievementCount").innerHTML = unlockedAchievements + "/6";
+
+            // Show special message
+            document.getElementById("message").innerHTML = `🏆 ACHIEVEMENT UNLOCKED: ${achievementName}! 🏆`;
+        }
+
+        // CHALLENGES FOR STUDENTS:
+        // 1. Add a reset button that sets everything back to zero
+        // 2. Add a new pet with different points
+        // 3. Create a "combo" system that gives bonus points for clicking fast
+        // 4. Add a timer that counts down
+        // 5. Make pets appear randomly on the screen to click
+    </script>
+</body>
+</html>

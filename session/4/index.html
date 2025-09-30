@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interactive Nyan Cat Clicker!</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-align: center;
+            padding: 30px;
+            color: white;
+            transition: background 0.5s ease;
+        }
+
+        h1 {
+            font-size: 48px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+        }
+
+        #nyanButton {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 8px solid white;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        #nyanButton:hover {
+            transform: scale(1.05);
+        }
+
+        #nyanButton:active {
+            transform: scale(0.95);
+        }
+
+        #scoreDisplay {
+            font-size: 64px;
+            margin: 30px 0;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        #messageDisplay {
+            font-size: 28px;
+            margin: 20px 0;
+            min-height: 40px;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+
+        .info-box {
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #333;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 30px auto;
+            max-width: 600px;
+        }
+
+        .info-box h3 {
+            color: #667eea;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🌈 Nyan Cat Clicker! 🌈</h1>
+
+    <div id="messageDisplay">Click Nyan Cat to start!</div>
+
+    <div id="scoreDisplay">0</div>
+
+    <!-- Clickable Nyan Cat image -->
+    <img id="nyanButton"
+         src="nyan-animated.gif"
+         alt="Click me!"
+         onclick="clickNyan()">
+
+    <div class="info-box">
+        <h3>🎯 Your Mission:</h3>
+        <p>Click Nyan Cat as many times as you can! Different messages appear at 10, 25, 50, and 100 clicks. Can you reach them all?</p>
+    </div>
+
+    <!-- JavaScript goes here! -->
+    <script>
+        // This variable keeps track of the score
+        let score = 0;
+
+        // This is a FUNCTION - a block of code that runs when we call it
+        function clickNyan() {
+            // Add 1 to the score
+            score = score + 1;
+
+            // Update the score display on the page
+            document.getElementById("scoreDisplay").innerHTML = score;
+
+            // Check the score and show different messages
+            // This is called a "conditional" - it makes decisions!
+            if (score === 1) {
+                document.getElementById("messageDisplay").innerHTML = "Bonza! You got your first click! 🎉";
+            } else if (score === 10) {
+                document.getElementById("messageDisplay").innerHTML = "Ripper! 10 clicks! You're on fire! 🔥";
+                changeBackgroundColor("#ff6b6b");
+            } else if (score === 25) {
+                document.getElementById("messageDisplay").innerHTML = "Fair dinkum! 25 clicks! What a legend! ⭐";
+                changeBackgroundColor("#4ecdc4");
+            } else if (score === 50) {
+                document.getElementById("messageDisplay").innerHTML = "Strewth! 50 clicks! Absolutely brilliant! 🚀";
+                changeBackgroundColor("#95e1d3");
+            } else if (score === 100) {
+                document.getElementById("messageDisplay").innerHTML = "BLOODY OATH! 100 CLICKS! YOU'RE A TRUE BLUE CHAMPION! 🏆🎊";
+                changeBackgroundColor("#ffd700");
+                // Make the page shake with excitement!
+                document.body.style.animation = "shake 0.5s";
+            } else if (score > 100) {
+                document.getElementById("messageDisplay").innerHTML = "UNSTOPPABLE! " + score + " clicks! 🌟";
+            }
+        }
+
+        // Function to change the background color
+        function changeBackgroundColor(color) {
+            document.body.style.background = color;
+        }
+
+        // CHALLENGE: Can you add a reset button?
+        // Hint: You'd need to create a function that sets score back to 0
+        // and updates the display!
+
+    </script>
+</body>
+</html>
